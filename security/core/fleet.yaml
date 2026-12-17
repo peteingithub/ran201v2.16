@@ -1,8 +1,6 @@
 defaultNamespace: cattle-neuvector-system
 helm:
-  chart: neuvector
-  repo: https://charts.rancher.io
-  version: "111.0.0_up2.12.0"
+  chart: oci://registry.suse.com/rancher/catalog/neuvector@sha256:07949fac999b9a2c1393ed869e42e7ac40356822e8ffa35ad0cf21cafd0492e6
   force: true
   takeOwnership: true
   valuesFiles:
@@ -12,22 +10,22 @@ targets:
       matchLabels:
         needs-security: "true"
 dependsOn:
-  - name: suse-security-security-crd        
+  - name: suse-security-security-crd
 labels:
   provides: neuvector
 diff:
   comparePatches:
-  - apiVersion: v1
-    kind: Secret
-    name: neuvector-internal-certs
-    operations:
-    - {"op": "remove", "path": "/data"}
-  - apiVersion: coordination.k8s.io/v1
-    kind: Lease
-    operations:
-    - {"op": "remove", "path": "/spec/leaseTransitions"}
-  - apiVersion: batch/v1
-    kind: CronJob
-    name: neuvector-cert-upgrader-pod
-    operations:
-    - {"op": "remove", "path": "/metadata/annotations/cert-upgrader-uid"}
+    - apiVersion: v1
+      kind: Secret
+      name: neuvector-internal-certs
+      operations:
+        - {"op": "remove", "path": "/data"}
+    - apiVersion: coordination.k8s.io/v1
+      kind: Lease
+      operations:
+        - {"op": "remove", "path": "/spec/leaseTransitions"}
+    - apiVersion: batch/v1
+      kind: CronJob
+      name: neuvector-cert-upgrader-pod
+      operations:
+        - {"op": "remove", "path": "/metadata/annotations/cert-upgrader-uid"}
