@@ -2,7 +2,7 @@ defaultNamespace: cattle-neuvector-system
 helm:
   chart: neuvector
   repo: https://charts.rancher.io
-  version: "111.0.0+up2.12.0"
+  version: "111.0.0_up2.12.0"
   force: true
   takeOwnership: true
   valuesFiles:
