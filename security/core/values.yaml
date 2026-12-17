@@ -3,9 +3,7 @@ global:
     url: https://rancher-vip.example.com
 
 registry: registry.rancher.com
-
 tag: 5.7.0
-
 bootstrapPassword: "linux"
 
 labels:
@@ -19,7 +17,7 @@ manager:
     tag: 5.7.0
   # Disabling ingress to avoid port 80 conflicts with ServiceLB
   ingress:
-    enabled: true 
+    enabled: false
   svc:
     type: NodePort
 
@@ -33,22 +31,15 @@ controller:
   image:
     tag: 5.7.0
   replicas: 1
-##  resources:
-##    limits:
-##      cpu: 2000m
-##      memory: 2Gi
-##    requests:
-##      cpu: 100m
-##      memory: 256Mi 
   prime:
     enabled: true
   pvc:
     enabled: true
-    storageClassName: longhorn
+    storageClass: longhorn
   sso:
     enabled: true
   hostAliases:
-    - ip: "172.30.5.11" 
+    - ip: "172.30.5.11"
       hostnames:
         - "rancher-vip.example.com"
   env:
@@ -56,13 +47,6 @@ controller:
       value: "true"
     - name: CTRL_SYSTEM_DEBUG_SHOW_OIDC
       value: "true"
-#  secret:
-#    enabled: true
-#    data:
-#      admin_password: P4ssword
-  
-  # This section fixes the "RBAC Disabled" error by forcing NeuVector 
-  # to trust the Rancher platform for authentication.
   configmap:
     enabled: true
     data:
@@ -70,7 +54,7 @@ controller:
         New_Service_Profile_Baseline: basic
         Auth_By_Platform: true
         Always_Use_Local_Admin: true
-        Cluster_Name: rke2-cluster
+        Cluster_Name: cluster-1
         Scan_Config:
           Auto_Scan: true
 
