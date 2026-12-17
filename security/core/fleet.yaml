@@ -12,6 +12,9 @@ dependsOn:
   - name: suse-security-security-crd
 labels:
   provides: neuvector
+ignore:
+  options:
+    - secret/neuvector-internal-certs
 diff:
   comparePatches:
     - apiVersion: v1
