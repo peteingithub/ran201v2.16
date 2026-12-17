@@ -1,7 +1,6 @@
 defaultNamespace: cattle-neuvector-system
 helm:
   chart: oci://registry.suse.com/rancher/catalog/neuvector@sha256:07949fac999b9a2c1393ed869e42e7ac40356822e8ffa35ad0cf21cafd0492e6
-  force: true
   takeOwnership: true
   valuesFiles:
     - values.yaml
