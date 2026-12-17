@@ -4,7 +4,7 @@ global:
 
 registry: registry.rancher.com
 
-tag: 5.6.1
+tag: 5.7.0
 
 bootstrapPassword: "linux"
 
@@ -16,7 +16,7 @@ rancher:
 
 manager:
   image:
-    tag: 5.6.1
+    tag: 5.7.0
   # Disabling ingress to avoid port 80 conflicts with ServiceLB
   ingress:
     enabled: true 
@@ -29,7 +29,7 @@ k3s:
 
 controller:
   image:
-    tag: 5.6.1
+    tag: 5.7.0
   replicas: 1
 ##  resources:
 ##    limits:
@@ -74,7 +74,7 @@ controller:
 
 enforcer:
   image:
-    tag: 5.6.1
+    tag: 5.7.0
 
 cve:
   scanner:
