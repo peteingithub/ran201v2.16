@@ -28,6 +28,7 @@ k3s:
 controller:
   strategy:
     type: Recreate
+    rollingUpdate: null
   image:
     tag: 5.7.0
   replicas: 1
