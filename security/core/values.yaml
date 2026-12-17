@@ -28,6 +28,8 @@ k3s:
   runtimePath: /run/k3s/containerd/containerd.sock
 
 controller:
+  strategy:
+    type: Recreate
   image:
     tag: 5.7.0
   replicas: 1
