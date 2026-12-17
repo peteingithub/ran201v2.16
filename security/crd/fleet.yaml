@@ -1,8 +1,6 @@
 defaultNamespace: cattle-neuvector-system
 helm:
-  chart: neuvector-crd
-  repo: https://charts.rancher.io
-  version: 111.0.0_up2.12.0
+  chart: oci://registry.suse.com/rancher/catalog/neuvector-crd@sha256:5dda25cf41285c3875b1545be93439450ea461e7797861079a83f689a2691850
   releaseName: neuvector-crd
 targets:
   - clusterSelector:
